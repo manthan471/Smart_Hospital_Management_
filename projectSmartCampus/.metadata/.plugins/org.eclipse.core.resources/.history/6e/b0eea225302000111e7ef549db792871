@@ -1,0 +1,12 @@
+package com.model;
+
+
+
+public enum StudentStatus {
+
+    ACTIVE,
+    INACTIVE,
+    BLOCKED,
+    GRADUATED
+
+}
