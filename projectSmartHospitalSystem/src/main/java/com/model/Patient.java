@@ -30,7 +30,7 @@ public class Patient {
 	    @Column(nullable = false)
 	    private String name;
 
-	   
+	    
 	    private LocalDate birthDate;
 
 	    @Column(unique = true, nullable = false)
@@ -44,11 +44,10 @@ public class Patient {
 	    
 	    @OneToOne(cascade=CascadeType.ALL)
 	    @JoinColumn(name="insurance_id")
-	   
 	    private Insurance insurance;
 	    
 	    @OneToMany(mappedBy="patient",cascade=CascadeType.ALL)
-	     @JsonIgnore
+	    @JsonIgnore
 	    private List<Appointment> appointments=new ArrayList<>();
 	    
 

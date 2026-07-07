@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Hospital System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span>+</span><div><h1>Smart Hospital</h1><p>Management system</p></div></div>
+      <nav id="nav">
+        <button class="active" data-view="dashboard">Dashboard</button>
+        <button data-view="patients">Patients</button>
+        <button data-view="doctors">Doctors</button>
+        <button data-view="departments">Departments</button>
+        <button data-view="appointments">Appointments</button>
+        <button data-view="insurance">Insurance</button>
+      </nav>
+      <section class="auth">
+        <h2>JWT Access</h2>
+        <form id="authForm">
+          <label>Username<input name="username" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <div class="actions"><button class="primary">Login</button><button class="secondary" id="registerBtn" type="button">Register</button></div>
+        </form>
+        <button class="ghost hidden" id="logoutBtn" type="button">Logout</button>
+        <p id="authStatus">Not signed in</p>
+      </section>
+    </aside>
+    <section class="main">
+      <header><div><p>Hospital operations</p><h2 id="title">Dashboard</h2></div><button class="secondary" id="refreshBtn">Refresh</button></header>
+      <div id="message" class="message hidden"></div>
+      <section id="content" class="content"></section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
+

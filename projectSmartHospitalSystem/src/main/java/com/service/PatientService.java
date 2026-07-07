@@ -3,6 +3,9 @@ package com.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.Exception.PatientNotFoundException;
@@ -23,7 +26,7 @@ public class PatientService {
 		PatientRepository.save(patient);
 		
 	}
-	
+	@Cacheable(value = "patients", key = "#patientid")
 	@Transactional
 	public Patient getById(Long patientid) {
 		Patient patient=PatientRepository.findById(patientid).orElseThrow(()->new PatientNotFoundException("Patient not found"));
@@ -33,16 +36,21 @@ public class PatientService {
 		
 	}
 	
+	@Cacheable(value = "patientsList")
 	public List<Patient> getAll(){
 	return 	PatientRepository.findAll();
 		
 	}
 	
+	
+	
+	@CacheEvict(value = "patients", key = "#patientid")
 	public void deletePatient(Long patientid) {
 	Patient patient=	PatientRepository.findById(patientid).orElseThrow(()-> new PatientNotFoundException("Patient not found"));
 	PatientRepository.delete(patient);
 	}
 	
+	@CachePut(value = "patients", key = "#id")
 	@Transactional
 	public Patient updatePatient(Patient patient, Long id) {
 

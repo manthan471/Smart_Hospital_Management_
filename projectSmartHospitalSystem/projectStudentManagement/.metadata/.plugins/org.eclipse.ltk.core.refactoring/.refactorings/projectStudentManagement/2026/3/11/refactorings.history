@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.controller.studentcontroller&apos; to &apos;StudentController&apos;&#x0D;&#x0A;- Original project: &apos;projectStudentManagement&apos;&#x0D;&#x0A;- Original element: &apos;com.controller.studentcontroller&apos;&#x0D;&#x0A;- Renamed element: &apos;com.controller.StudentController&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;studentcontroller&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.controller{studentcontroller.java[studentcontroller" matchStrategy="1" name="StudentController" qualified="false" references="true" similarDeclarations="false" stamp="1773485173433" textual="false" version="1.0"/>
+</session>

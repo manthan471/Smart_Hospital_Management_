@@ -28,12 +28,10 @@ public class Appointment {
 	
 	@ManyToOne
 	@JoinColumn(name="patient_id",nullable=false)
-	@JsonIgnore
 	private Patient patient;
 	
 	@ManyToOne
 	@JoinColumn(name="doctor_id",nullable=false)
-	@JsonIgnore
 	private Doctor doctor;
 
 	public Appointment() {

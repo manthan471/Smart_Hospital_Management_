@@ -4,97 +4,87 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
-import com.Exception.DoctorNotFoundException;
 import com.dao.DepartmentRepository;
 import com.dao.DoctorRepository;
 import com.model.Department;
 import com.model.Doctor;
 
-import jakarta.persistence.EntityNotFoundException;
-
 @Service
 public class DoctorService {
-	
-	@Autowired
-	private DoctorRepository doctorRepository;
-	
-	@Autowired
-	private DepartmentRepository  departmentRepository;
-	
-	
-	
-	
-	
-	 public Doctor addDoctor(Doctor doctor) {
 
-	        List<Department> attachedDepartments = new ArrayList<>();
+    @Autowired
+    private DoctorRepository doctorRepository;
 
-	        if (doctor.getDepartments() != null) {
+    @Autowired
+    private DepartmentRepository departmentRepository;
 
-	            for (Department dept : doctor.getDepartments()) {
+    // ✅ CREATE DOCTOR (FIXED MANY TO MANY)
+    public Doctor addDoctor(Doctor doctor) {
 
-	                Department existingDept = departmentRepository
-	                        .findById(dept.getId())
-	                        .orElseThrow(() -> 
-	                            new RuntimeException("Department not found with id: " + dept.getId()));
+        List<Department> managedDepartments = new ArrayList<>();
 
-	                attachedDepartments.add(existingDept);
-	            }
-	        }
+        for (Department dept : doctor.getDepartments()) {
 
-	        doctor.setDepartments(attachedDepartments);
+            Department existingDept = departmentRepository.findById(dept.getId())
+                    .orElseThrow(() -> new RuntimeException("Department not found: " + dept.getId()));
 
-	        return doctorRepository.save(doctor);
-	    }
-	 
-	 public Doctor getById(Long doctorid) {
-		Doctor doctor= doctorRepository.findById(doctorid).orElseThrow(()-> new DoctorNotFoundException("Doctor not found"));
-		
-		return doctor;
-		
-		 
-		 
-	 }
-	 
-	 public List<Doctor> getAll(){
-		return  doctorRepository.findAll();
-		
-	 }
-	 
-	 public void deleteDoctor(Long doctorId) {
-		 Doctor doctor=doctorRepository.findById(doctorId).orElseThrow(()-> new DoctorNotFoundException("Doctor not found"));
-		 
-		 doctorRepository.delete(doctor);
-		 
-	 }
-	 
-	    
-	    public Doctor updateDoctor(Doctor doctor, Long id) {
+            managedDepartments.add(existingDept);
+        }
 
-	        Doctor doctor1 = doctorRepository.findById(id)
-	                .orElseThrow(() -> new DoctorNotFoundException("Doctor not found"));
+        doctor.setDepartments(managedDepartments);
 
-	        doctor1.setName(doctor.getName());
-	        doctor1.setSpecialization(doctor.getSpecialization());
-	        doctor1.setEmail(doctor.getEmail());
+        return doctorRepository.save(doctor);
+    }
 
-	        
-	        if (doctor.getDepartments() != null) {
-	            doctor1.getDepartments().clear();
+    // ✅ GET BY ID
+    public Doctor getById(Long doctorid) {
+        return doctorRepository.findById(doctorid)
+                .orElseThrow(() -> new RuntimeException("Doctor not found"));
+    }
 
-	            doctor.getDepartments().forEach(dept -> {
+    // ✅ GET ALL
+    
+    public List<Doctor> getAll() {
+        return doctorRepository.findAllDoctors();
+    }
 
-	                Department department = departmentRepository
-	                        .findById(dept.getId())
-	                        .orElseThrow(() -> new EntityNotFoundException("Department not found"));
+    // ✅ DELETE
+    public void deleteDoctor(Long doctorId) {
+        Doctor doctor = doctorRepository.findById(doctorId)
+                .orElseThrow(() -> new RuntimeException("Doctor not found"));
 
-	                doctor1.getDepartments().add(department);
-	            });
-	        }
+        doctorRepository.delete(doctor);
+    }
 
-	        return doctorRepository.save(doctor1);
-	    }
+    // ✅ UPDATE
+    public Doctor updateDoctor(Doctor doctor, Long id) {
 
+        Doctor existingDoctor = doctorRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Doctor not found"));
+
+        existingDoctor.setName(doctor.getName());
+        existingDoctor.setSpecialization(doctor.getSpecialization());
+        existingDoctor.setEmail(doctor.getEmail());
+
+        if (doctor.getDepartments() != null) {
+
+            List<Department> updatedDepartments = new ArrayList<>();
+
+            for (Department dept : doctor.getDepartments()) {
+
+                Department existingDept = departmentRepository.findById(dept.getId())
+                        .orElseThrow(() -> new RuntimeException("Department not found: " + dept.getId()));
+
+                updatedDepartments.add(existingDept);
+            }
+
+            existingDoctor.getDepartments().clear();
+            existingDoctor.getDepartments().addAll(updatedDepartments);
+        }
+
+        return doctorRepository.save(existingDoctor);
+    }
 }

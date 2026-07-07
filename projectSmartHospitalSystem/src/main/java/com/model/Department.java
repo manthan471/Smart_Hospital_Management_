@@ -3,6 +3,7 @@ package com.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
@@ -23,7 +24,7 @@ public class Department {
 	private String name;
 	
 	@ManyToMany(mappedBy="departments")
-	@JsonIgnoreProperties("departments")
+	@JsonIgnore
 	private List<Doctor> doctors;
 
 	public Department() {

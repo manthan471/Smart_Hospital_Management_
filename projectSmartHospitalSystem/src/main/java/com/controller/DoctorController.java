@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.model.Doctor;
 import com.service.DoctorService;
 
+import jakarta.transaction.Transactional;
+
 @RestController
 public class DoctorController {
 	

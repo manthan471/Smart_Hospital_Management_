@@ -3,10 +3,9 @@ package com.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,13 +32,16 @@ public class Doctor {
 	 private String email;
 	            
 	@OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
-	@JsonManagedReference
+	@JsonIgnore
 	private List<Appointment> appointment;
 	
 	@ManyToMany
-	@JoinTable(name="doctor_department")
-	@JsonIgnoreProperties("doctors")
-	 private List<Department> departments;
+	@JoinTable(
+	    name = "doctor_department",
+	    joinColumns = @JoinColumn(name = "doctor_id"),
+	    inverseJoinColumns = @JoinColumn(name = "department_id")
+	)
+	private List<Department> departments;
 
 	public Doctor() {
 		super();
